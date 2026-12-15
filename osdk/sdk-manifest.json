@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-021-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic0210",
+  "ontologySha256": "f6b9eb8e2476a366a41d66604aa3cda697a430240cccf17de8840565b8545348",
+  "ontologyMetadataSha256": "7bbfd94565c3d7de7adb3481b83783114739ad81920654bef40dd9d4e8b07064",
+  "sdkTreeSha256": "1334e1d3328bece3f0acf97f0099854c30326ad4941d617618b9dc499a5e2e3e",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "d76bda927cbd05d164f3ebfb4da669b272660a33bffcbdd5b73b31e4cd18b386"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "0c66d9e3679a6b756b8d978123226a846ed7bcab55bca8568095475edd9db9f2"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "a5d2de8303fbdb6ddea44768742e319187fd9b062b768b7d582180d074567271"
+    },
+    {
+      "path": "sdk/ontology/actions/approveFieldOperation.ts",
+      "sha256": "6e33dec53dd4443aebb21d356ef49f9ba446ada11974209b6e5aa323ac8ade09"
+    },
+    {
+      "path": "sdk/ontology/actions/assignForesterToStand.ts",
+      "sha256": "0ea339bd464d4083acb8f71c8aab627d8452bc568118a8aff439960fb759c836"
+    },
+    {
+      "path": "sdk/ontology/actions/flagForestHealthConcern.ts",
+      "sha256": "f1ca841093fbd0b79eea2c4fb7f7e0782ceeeb93ae7cf5cefb50bfa37ec31d5e"
+    },
+    {
+      "path": "sdk/ontology/actions/logStandAssessment.ts",
+      "sha256": "49bf454e12cf527ae2e6504212089f738ee9246279f3b7f96a2b26d14f42b43e"
+    },
+    {
+      "path": "sdk/ontology/actions/orderSuppliesProposal.ts",
+      "sha256": "e7cd6924bbfb0219a27d7f29750a73e04a64e5bf15a0f71ff6e84d50ee43a42d"
+    },
+    {
+      "path": "sdk/ontology/actions/proposeFieldOperation.ts",
+      "sha256": "d0b6a4978e3af6e64cd07fec769a94c74047e232dc1e44f656a376c9cab679ea"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "0251902cacc1d35e4e4610dfa14dce58aef6e980835a796064424204f1f5328a"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "3d9f712cb210c1f6cc5301283a7652621fa29c2aa650cc6e4f7d47f9dfc1f2b7"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "e89a2ac3ca77e48a4f90a1715e4f61d841f2319f8db7aa193fcb7a339d5a8762"
+    },
+    {
+      "path": "sdk/ontology/objects/FieldOperation.ts",
+      "sha256": "87fdca745cf5168d41a737e9bef1ffb2206a35e94f7cb84694c11b54634e7bb2"
+    },
+    {
+      "path": "sdk/ontology/objects/ForestHealthConcern.ts",
+      "sha256": "38219aab96f1467130b0eb484fd4bbea3eea1c686c28b6b5b07ff46a1347c5c3"
+    },
+    {
+      "path": "sdk/ontology/objects/ForestStand.ts",
+      "sha256": "01dec56879f656d3591c9d6a2c18a2eb3d1742332b9fd46c7649a5cec1c2cc76"
+    },
+    {
+      "path": "sdk/ontology/objects/ForesterAssignment.ts",
+      "sha256": "c661e93a9e11fe179e750c5ef089d4a97cc788928858f849c12864c901fa5e9c"
+    },
+    {
+      "path": "sdk/ontology/objects/SupplyOrder.ts",
+      "sha256": "399770c55673525afdfc56658b4c91932036f88c320627bd806391ee327c9652"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
