@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ForestStand } from './ForestStand.js';
-import type { SupplyOrder } from './SupplyOrder.js';
+import type { Isic0210SchemeEntry } from './Isic0210SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,41 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FieldOperation {
+export namespace Isic0210Receipt {
   export type PropertyKeys =
-    | 'approvalTimestamp'
-    | 'approvedByForester'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'estimatedYieldCubicMeters'
     | 'executionMode'
     | 'governanceStatus'
-    | 'operationId'
-    | 'operationType'
-    | 'scheduledDate'
-    | 'standId'
-    | 'targetStandId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly requiredSupplies: SupplyOrder.ObjectSet;
-    readonly stand: $SingleLinkAccessor<ForestStand>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic0210SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApprovalTimestamp'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly approvalTimestamp: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ApprovedByForester'
-     */
-    readonly approvedByForester: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -66,12 +58,6 @@ export namespace FieldOperation {
     /**
      *   property status: active
      *
-     *   display name: 'EstimatedYieldCubicMeters'
-     */
-    readonly estimatedYieldCubicMeters: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -84,33 +70,39 @@ export namespace FieldOperation {
     /**
      *   property status: active
      *
-     *   display name: 'OperationId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operationId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationType'
+     *   display name: 'ReceiptId'
      */
-    readonly operationType: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scheduledDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StandId'
+     *   display name: 'RootCid'
      */
-    readonly standId: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetStandId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly targetStandId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,38 +115,44 @@ export namespace FieldOperation {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FieldOperation, FieldOperation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0210Receipt, Isic0210Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FieldOperation.Props = keyof FieldOperation.Props,
-  > = $Osdk.Instance<FieldOperation, OPTIONS, K>;
+    K extends keyof Isic0210Receipt.Props = keyof Isic0210Receipt.Props,
+  > = $Osdk.Instance<Isic0210Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FieldOperation.Props = keyof FieldOperation.Props,
+    K extends keyof Isic0210Receipt.Props = keyof Isic0210Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FieldOperation extends $ObjectTypeDefinition {
+export interface Isic0210Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FieldOperation';
-  primaryKeyApiName: 'operationId';
+  apiName: 'Isic0210Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FieldOperation.ObjectSet;
-    props: FieldOperation.Props;
-    linksType: FieldOperation.Links;
-    strictProps: FieldOperation.StrictProps;
-    requiredProps: 'operationId';
-    apiName: 'FieldOperation';
-    description: 'A proposed or scheduled silviculture field operation such as planting, thinning, or harvest, requiring human forester approval before execution.';
-    displayName: 'Field Operation';
+    objectSet: Isic0210Receipt.ObjectSet;
+    props: Isic0210Receipt.Props;
+    linksType: Isic0210Receipt.Links;
+    strictProps: Isic0210Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic0210Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-0210.';
+    displayName: 'ISIC-0210 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,31 +160,24 @@ export interface FieldOperation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      requiredSupplies: $ObjectMetadata.Link<SupplyOrder, true>;
-      stand: $ObjectMetadata.Link<ForestStand, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic0210SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'operationId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApprovalTimestamp'
+       *   display name: 'CanonicalTargetId'
        */
-      approvalTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ApprovedByForester'
-       */
-      approvedByForester: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,12 +193,6 @@ export interface FieldOperation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EstimatedYieldCubicMeters'
-       */
-      estimatedYieldCubicMeters: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -220,33 +205,39 @@ export interface FieldOperation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OperationId'
+       *   display name: 'OntologyVerificationState'
        */
-      operationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationType'
+       *   display name: 'ReceiptId'
        */
-      operationType: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      scheduledDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StandId'
+       *   display name: 'RootCid'
        */
-      standId: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetStandId'
+       *   display name: 'SchemeEntryId'
        */
-      targetStandId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -259,22 +250,28 @@ export interface FieldOperation extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.FieldOperation';
+    rid: 'ri.Isic0210Receipt';
     status: 'ACTIVE';
-    titleProperty: 'operationId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FieldOperation = {
+export const Isic0210Receipt = {
   type: 'object',
-  apiName: 'FieldOperation',
+  apiName: 'Isic0210Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'operationId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FieldOperation',
+    rid: 'ri.Isic0210Receipt',
   },
-} satisfies FieldOperation & { internalDoNotUseMetadata: { rid: string } } as FieldOperation;
+} satisfies Isic0210Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic0210Receipt;

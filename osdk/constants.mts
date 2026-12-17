@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-0210" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-021-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.silvicultureforestcoordination" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic0210" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic0210" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Silviculture Forest Coordination Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Back-office coordination ontology for community silviculture operations covering stand assessment, field-operation scheduling, forest-health monitoring, and supply procurement under a governed-actor p" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/silviculture-forest-coordination-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-0210 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-0210: cloud-itonami-isic-0210: Silviculture and other forestry activities" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic0210ToRepositoryAnchor",
+    "fromObject": "Isic0210SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic0210ToCanonicalParent",
+    "fromObject": "Isic0210SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 10 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-0210-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "ForestStand": "standId",
-  "FieldOperation": "operationId",
-  "ForestHealthConcern": "concernId",
-  "SupplyOrder": "orderId",
-  "AuditLedgerEntry": "entryId",
-  "ForesterAssignment": "assignmentId"
+  "Isic0210SchemeEntry": "schemeEntryId",
+  "Isic0210ConceptNode": "conceptNodeId",
+  "Isic0210CrosswalkEdge": "crosswalkEdgeId",
+  "Isic0210Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "log-stand-assessment": {
-    "objectType": "ForestStand",
-    "primaryKey": "standId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic0210SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "propose-field-operation": {
-    "objectType": "FieldOperation",
-    "primaryKey": "operationId"
+  "register-concept-node": {
+    "objectType": "Isic0210ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "flag-forest-health-concern": {
-    "objectType": "ForestHealthConcern",
-    "primaryKey": "concernId"
-  },
-  "order-supplies-proposal": {
-    "objectType": "SupplyOrder",
-    "primaryKey": "orderId"
-  },
-  "approve-field-operation": {
-    "objectType": "FieldOperation",
-    "primaryKey": "operationId"
-  },
-  "assign-forester-to-stand": {
-    "objectType": "ForesterAssignment",
-    "primaryKey": "assignmentId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic0210CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
