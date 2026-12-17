@@ -1,10 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FieldOperation } from './FieldOperation.js';
-import type { ForestHealthConcern } from './ForestHealthConcern.js';
-import type { ForesterAssignment } from './ForesterAssignment.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isic0210ConceptNode } from './Isic0210ConceptNode.js';
+import type { Isic0210Receipt } from './Isic0210Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,50 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ForestStand {
+export namespace Isic0210SchemeEntry {
   export type PropertyKeys =
-    | 'assignmentId'
-    | 'averageDiameterCm'
-    | 'basalAreaPerHectare'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entryId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastAssessedAt'
-    | 'speciesComposition'
-    | 'standAgeYears'
-    | 'standId'
-    | 'standName'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly auditEntries: $SingleLinkAccessor<AuditLedgerEntry>;
-    readonly fieldOperations: FieldOperation.ObjectSet;
-    readonly foresterAssignment: $SingleLinkAccessor<ForesterAssignment>;
-    readonly healthConcerns: ForestHealthConcern.ObjectSet;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isic0210ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isic0210Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssignmentId'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly assignmentId: $PropType['string'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AverageDiameterCm'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly averageDiameterCm: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BasalAreaPerHectare'
+     *   display name: 'CodebookDigest'
      */
-    readonly basalAreaPerHectare: $PropType['double'] | undefined;
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,12 +76,6 @@ export namespace ForestStand {
     /**
      *   property status: active
      *
-     *   display name: 'EntryId'
-     */
-    readonly entryId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -95,33 +88,33 @@ export namespace ForestStand {
     /**
      *   property status: active
      *
-     *   display name: 'LastAssessedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastAssessedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SpeciesComposition'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly speciesComposition: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StandAgeYears'
+     *   display name: 'RevisionLabel'
      */
-    readonly standAgeYears: $PropType['integer'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StandId'
+     *   display name: 'SchemeCode'
      */
-    readonly standId: $PropType['string'];
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StandName'
+     *   display name: 'SchemeEntryId'
      */
-    readonly standName: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -137,35 +130,35 @@ export namespace ForestStand {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ForestStand, ForestStand.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0210SchemeEntry, Isic0210SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ForestStand.Props = keyof ForestStand.Props,
-  > = $Osdk.Instance<ForestStand, OPTIONS, K>;
+    K extends keyof Isic0210SchemeEntry.Props = keyof Isic0210SchemeEntry.Props,
+  > = $Osdk.Instance<Isic0210SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ForestStand.Props = keyof ForestStand.Props,
+    K extends keyof Isic0210SchemeEntry.Props = keyof Isic0210SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ForestStand extends $ObjectTypeDefinition {
+export interface Isic0210SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ForestStand';
-  primaryKeyApiName: 'standId';
+  apiName: 'Isic0210SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ForestStand.ObjectSet;
-    props: ForestStand.Props;
-    linksType: ForestStand.Links;
-    strictProps: ForestStand.StrictProps;
-    requiredProps: 'standId';
-    apiName: 'ForestStand';
-    description: 'A forest stand inventory record containing growth data, species composition, and assessment metrics logged by the silviculture advisor.';
-    displayName: 'Forest Stand';
+    objectSet: Isic0210SchemeEntry.ObjectSet;
+    props: Isic0210SchemeEntry.Props;
+    linksType: Isic0210SchemeEntry.Links;
+    strictProps: Isic0210SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isic0210SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISIC-0210).';
+    displayName: 'ISIC-0210 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -173,39 +166,39 @@ export interface ForestStand extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditEntries: $ObjectMetadata.Link<AuditLedgerEntry, false>;
-      fieldOperations: $ObjectMetadata.Link<FieldOperation, true>;
-      foresterAssignment: $ObjectMetadata.Link<ForesterAssignment, false>;
-      healthConcerns: $ObjectMetadata.Link<ForestHealthConcern, true>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isic0210ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isic0210Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'standId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssignmentId'
+       *   display name: 'CanonicalParentScheme'
        */
-      assignmentId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AverageDiameterCm'
+       *   display name: 'CanonicalTargetId'
        */
-      averageDiameterCm: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BasalAreaPerHectare'
+       *   display name: 'CodebookDigest'
        */
-      basalAreaPerHectare: $PropertyDef<'double', 'nullable', 'single'>;
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,12 +214,6 @@ export interface ForestStand extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntryId'
-       */
-      entryId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -239,33 +226,33 @@ export interface ForestStand extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastAssessedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastAssessedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpeciesComposition'
+       *   display name: 'RepositoryAnchorId'
        */
-      speciesComposition: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StandAgeYears'
+       *   display name: 'RevisionLabel'
        */
-      standAgeYears: $PropertyDef<'integer', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StandId'
+       *   display name: 'SchemeCode'
        */
-      standId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StandName'
+       *   display name: 'SchemeEntryId'
        */
-      standName: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -279,21 +266,21 @@ export interface ForestStand extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ForestStand';
+    rid: 'ri.Isic0210SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'standId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ForestStand = {
+export const Isic0210SchemeEntry = {
   type: 'object',
-  apiName: 'ForestStand',
+  apiName: 'Isic0210SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'standId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ForestStand',
+    rid: 'ri.Isic0210SchemeEntry',
   },
-} satisfies ForestStand & { internalDoNotUseMetadata: { rid: string } } as ForestStand;
+} satisfies Isic0210SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isic0210SchemeEntry;

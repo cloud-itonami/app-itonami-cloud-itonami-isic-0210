@@ -8,26 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace logStandAssessment {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assignmentId: {
-      displayName: 'AssignmentId';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    averageDiameterCm: {
-      displayName: 'AverageDiameterCm';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
-    basalAreaPerHectare: {
-      displayName: 'BasalAreaPerHectare';
+    classificationCode: {
+      displayName: 'ClassificationCode';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,12 +47,6 @@ export namespace logStandAssessment {
       nullable: false;
       type: 'boolean';
     };
-    entryId: {
-      displayName: 'EntryId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -59,34 +59,34 @@ export namespace logStandAssessment {
       nullable: false;
       type: 'string';
     };
-    lastAssessedAt: {
-      displayName: 'LastAssessedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    speciesComposition: {
-      displayName: 'SpeciesComposition';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    standAgeYears: {
-      displayName: 'StandAgeYears';
-      multiplicity: false;
-      nullable: true;
       type: 'integer';
     };
-    standId: {
-      displayName: 'StandId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    standName: {
-      displayName: 'StandName';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -104,34 +104,34 @@ export namespace logStandAssessment {
   };
 
   /**
-   * Records new growth data, species composition, and assessment metrics for a forest stand. Creates or updates a ForestStand record with the latest inventory data.
+   * Deterministically register a ISIC-0210 concept node from the official codebook.
    */
   export interface Params {
-    readonly assignmentId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly averageDiameterCm?: ActionParam.PrimitiveType<'double'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly basalAreaPerHectare: ActionParam.PrimitiveType<'double'>;
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entryId?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastAssessedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly speciesComposition: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly standAgeYears?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly standId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly standName: ActionParam.PrimitiveType<'string'>;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -141,71 +141,71 @@ export namespace logStandAssessment {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records new growth data, species composition, and assessment metrics for a forest stand. Creates or updates a ForestStand record with the latest inventory data.
+     * Deterministically register a ISIC-0210 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: logStandAssessment.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<logStandAssessment.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Records new growth data, species composition, and assessment metrics for a forest stand. Creates or updates a ForestStand record with the latest inventory data.
+ * Deterministically register a ISIC-0210 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [assignmentId]
- * @param {ActionParam.PrimitiveType<"double">} [averageDiameterCm]
- * @param {ActionParam.PrimitiveType<"double">} basalAreaPerHectare
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} [entryId]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastAssessedAt]
- * @param {ActionParam.PrimitiveType<"string">} speciesComposition
- * @param {ActionParam.PrimitiveType<"integer">} [standAgeYears]
- * @param {ActionParam.PrimitiveType<"string">} standId
- * @param {ActionParam.PrimitiveType<"string">} standName
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface logStandAssessment extends ActionDefinition<logStandAssessment.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'logStandAssessment';
-    description: 'Records new growth data, species composition, and assessment metrics for a forest stand. Creates or updates a ForestStand record with the latest inventory data.';
-    displayName: 'Log Stand Assessment';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISIC-0210 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      ForestStand: {
+      Isic0210ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: logStandAssessment.ParamsDefinition;
-    rid: 'ri.action.log-stand-assessment';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'log-stand-assessment';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: logStandAssessment.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'logStandAssessment';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'log-stand-assessment';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const logStandAssessment: logStandAssessment = {
-  apiName: 'logStandAssessment',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'log-stand-assessment',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };
